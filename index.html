@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levain — Boulangerie-pâtisserie, le pain à la minute près</title>
+<meta name="description" content="Levain : labo du boulanger interactif (pousse, hydratation, four, buée), planning des fournées au glisser-déposer, silos de farine, vitrine et click &amp; collect, comptoir des commandes et chiffres de la journée.">
+<meta name="theme-color" content="#15100b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 44C8 24 20 14 32 14s24 10 24 30z' fill='%23e9a24a'/%3E%3Cpath d='M22 24l6 12M32 20v14M42 24l-6 12' stroke='%23fff3dc' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('levain-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#accueil" aria-label="Levain, accueil">
+    <svg viewBox="0 0 40 40" aria-hidden="true" class="logo"><path class="crust" d="M4 29C4 15 12 8 20 8s16 7 16 21z"/><path class="cut" d="M13 15l4 8M20 12v10M27 15l-4 8"/><path class="board" d="M2 31h36"/></svg>
+    <span>Levain</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <a href="#atelier">Labo</a>
+    <a href="#fournees">Fournées</a>
+    <a href="#vitrine">Vitrine</a>
+    <a href="#comptoir">Comptoir</a>
+    <a href="#chiffres">Chiffres</a>
+  </nav>
+  <div class="top-actions">
+    <button class="icon-btn" id="themeBtn" aria-label="Passer au thème clair">
+      <svg viewBox="0 0 24 24" class="i-moon" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg viewBox="0 0 24 24" class="i-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    </button>
+    <button class="icon-btn burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============================ ACCUEIL ============================ -->
+<section class="hero" id="accueil">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="flour" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> Boulangerie-pâtisserie artisanale · La Marsa</p>
+      <h1>Le pain, <em>à la minute près.</em></h1>
+      <p class="lead">Réglez la pousse, l'hydratation et le four, et regardez la croûte dorer en direct. Planifiez les fournées, suivez les silos de farine et préparez les commandes du comptoir : Levain pilote tout le fournil.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#atelier">Entrer au labo</a>
+        <a class="btn ghost" href="#vitrine">Commander en vitrine</a>
+      </div>
+    </div>
+    <div class="hero-oven" aria-hidden="true">
+      <svg viewBox="0 0 360 300" class="oven-art">
+        <defs>
+          <radialGradient id="hFire" cx="50%" cy="85%" r="70%"><stop offset="0" stop-color="#ffd38a"/><stop offset=".35" stop-color="#ff8a3d"/><stop offset=".7" stop-color="#a3321b"/><stop offset="1" stop-color="#2a120a"/></radialGradient>
+          <linearGradient id="hBrick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4a2c"/><stop offset="1" stop-color="#5a2c1a"/></linearGradient>
+          <linearGradient id="hLoaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b45e"/><stop offset="1" stop-color="#a95c22"/></linearGradient>
+        </defs>
+        <path d="M20 290V150C20 70 90 20 180 20s160 50 160 130v140z" fill="url(#hBrick)"/>
+        <g class="bricks" stroke="#00000033" stroke-width="2" fill="none">
+          <path d="M40 120h280M28 170h304M24 220h312M24 260h312"/>
+          <path d="M100 120v50M180 170v50M260 120v50M140 220v40M220 220v40M300 220v40M60 170v50"/>
+        </g>
+        <path d="M70 290V180c0-60 50-100 110-100s110 40 110 100v110z" fill="#120806"/>
+        <path class="fire" d="M80 290V182c0-54 45-92 100-92s100 38 100 92v108z" fill="url(#hFire)"/>
+        <g class="flames">
+          <path d="M250 280c-14-20 4-30-2-52 14 12 22 30 14 52z" fill="#ffcf6b"/>
+          <path d="M266 282c-10-18 6-26 2-44 12 12 14 30 6 44z" fill="#ff9640"/>
+          <path d="M236 284c-8-12 2-20-2-32 10 8 12 22 6 32z" fill="#ffe2a0"/>
+        </g>
+        <g class="loaves">
+          <path d="M100 276c0-24 22-36 44-36s44 12 44 36z" fill="url(#hLoaf)"/>
+          <path d="M126 252l6 12M144 248v14M162 252l-6 12" stroke="#ffe7bf" stroke-width="4" stroke-linecap="round"/>
+          <path d="M150 284c6-14 50-18 90-8 6 4 4 10-4 12-30 6-70 6-86-4z" fill="url(#hLoaf)"/>
+          <path d="M170 278l10-6M192 276l10-6M214 276l10-6" stroke="#ffe7bf" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <path d="M10 290h340" stroke="#3b2417" stroke-width="10" stroke-linecap="round"/>
+        <g class="steam" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round">
+          <path d="M130 70c-10-14 10-22 0-36"/><path d="M180 60c-10-14 10-22 0-36"/><path d="M230 70c-10-14 10-22 0-36"/>
+        </g>
+      </svg>
+      <div class="next-batch">
+        <span class="nb-label">Prochaine fournée</span>
+        <strong id="nextBatch">—</strong>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <dl class="kpis">
+      <div class="kpi"><dt>Pièces au planning</dt><dd id="kpiPieces">0</dd></div>
+      <div class="kpi"><dt>Fournées planifiées</dt><dd id="kpiBatches">0</dd></div>
+      <div class="kpi"><dt>Commandes à retirer</dt><dd id="kpiOrders">0</dd></div>
+      <div class="kpi"><dt>Ventes du jour</dt><dd><span id="kpiCa">0</span><small> DT</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================ LABO ============================ -->
+<section class="section" id="atelier">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">01 · Labo du boulanger</p>
+      <h2>Chaque réglage change le pain, <em>sous vos yeux.</em></h2>
+      <p class="sub">Hydratation, temps de pousse, température du four, durée et buée : la forme, les grignes, la couleur de la croûte, les alvéoles de la mie et la température à cœur sont recalculées en direct.</p>
+    </header>
+
+    <div class="lab">
+      <div class="card lab-ctrl">
+        <div class="field">
+          <span class="flabel" id="recipeLbl">Recette</span>
+          <div class="seg" id="recipe" role="radiogroup" aria-labelledby="recipeLbl">
+            <button type="button" role="radio" data-r="baguette" aria-checked="true">Baguette</button>
+            <button type="button" role="radio" data-r="campagne" aria-checked="false">Campagne</button>
+            <button type="button" role="radio" data-r="complet" aria-checked="false">Complet</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="frow"><label for="hyd">Hydratation</label><output id="hydOut">68 %</output></div>
+          <input type="range" id="hyd" min="55" max="88" step="1" value="68">
+        </div>
+        <div class="field">
+          <div class="frow"><label for="proof">Temps de pousse</label><output id="proofOut">3 h</output></div>
+          <input type="range" id="proof" min="1" max="24" step="0.5" value="3">
+        </div>
+        <div class="field">
+          <div class="frow"><label for="ovenT">Température du four</label><output id="ovenTOut">250 °C</output></div>
+          <input type="range" id="ovenT" min="180" max="280" step="5" value="250">
+        </div>
+        <div class="field">
+          <div class="frow"><label for="bakeT">Durée de cuisson</label><output id="bakeTOut">22 min</output></div>
+          <input type="range" id="bakeT" min="8" max="60" step="1" value="22">
+        </div>
+        <label class="switch" for="steam"><input type="checkbox" id="steam" checked><span class="sw" aria-hidden="true"></span> Buée à l'enfournement</label>
+        <div class="lab-actions">
+          <button class="btn primary" id="bakeBtn" type="button">Enfourner</button>
+          <button class="btn ghost" id="idealBtn" type="button">Réglage du chef</button>
+        </div>
+      </div>
+
+      <div class="card lab-stage">
+        <div class="oven" id="oven">
+          <svg viewBox="0 50 600 270" id="stage" role="img" aria-labelledby="stageTitle">
+            <title id="stageTitle">Le pain et sa mie, dessinés selon les réglages</title>
+            <defs>
+              <radialGradient id="ovenGlow" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#ff9a45" stop-opacity=".55"/><stop offset=".55" stop-color="#7a2a12" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+              <linearGradient id="crustGrad" x1="0" y1="0" x2="0" y2="1"><stop id="cg0" offset="0" stop-color="#e8b064"/><stop id="cg1" offset=".55" stop-color="#c27a2c"/><stop id="cg2" offset="1" stop-color="#7e4318"/></linearGradient>
+              <linearGradient id="boardGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a3e"/><stop offset="1" stop-color="#5e3b1f"/></linearGradient>
+              <radialGradient id="shine" cx="40%" cy="20%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              <clipPath id="sliceClip"><path id="sliceClipPath" d=""/></clipPath>
+              <filter id="soft" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+            </defs>
+            <rect width="600" height="340" class="ovenBg"/>
+            <rect width="600" height="340" fill="url(#ovenGlow)" id="fireGlow"/>
+            <g class="ovenBricks" stroke="#ffffff10" stroke-width="2"><path d="M0 60h600M0 120h600M0 180h600M60 0v60M180 0v60M300 0v60M420 0v60M540 0v60M120 60v60M240 60v60M360 60v60M480 60v60M60 120v60M180 120v60M300 120v60M420 120v60M540 120v60"/></g>
+            <rect x="0" y="256" width="600" height="84" fill="url(#boardGrad)"/>
+            <path d="M0 256h600" stroke="#c99a66" stroke-width="2" opacity=".6"/>
+            <ellipse id="loafShadow" cx="200" cy="258" rx="150" ry="10" fill="#000" opacity=".45" filter="url(#soft)"/>
+            <g id="loaf">
+              <path id="loafBody" d="" fill="url(#crustGrad)"/>
+              <path id="loafShine" d="" fill="url(#shine)"/>
+              <g id="scores"></g>
+              <g id="dust"></g>
+            </g>
+            <g id="steamG" class="steamG" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="0">
+              <path d="M150 110c-14-18 14-28 0-48"/><path d="M200 100c-14-18 14-28 0-48"/><path d="M250 110c-14-18 14-28 0-48"/>
+            </g>
+            <ellipse cx="470" cy="258" rx="92" ry="8" fill="#000" opacity=".4" filter="url(#soft)"/>
+            <g id="slice">
+              <path id="sliceCrust" d=""/>
+              <path id="sliceCrumb" d=""/>
+              <g id="crumb" clip-path="url(#sliceClip)"></g>
+            </g>
+            <text x="470" y="300" text-anchor="middle" class="stageLbl">Coupe de la mie</text>
+            <text x="200" y="300" text-anchor="middle" class="stageLbl" id="loafLbl">Baguette tradition</text>
+            <g class="timer" id="timerG" opacity="0"><rect x="16" y="64" width="132" height="42" rx="12"/><text x="82" y="92" text-anchor="middle" id="timerTxt">00:00</text></g>
+          </svg>
+        </div>
+        <div class="core-chart">
+          <div class="cc-head"><span>Température à cœur pendant la cuisson</span><span class="legend"><i class="lg-core"></i>Cœur <i class="lg-crust"></i>Croûte</span></div>
+          <svg viewBox="0 0 560 158" id="coreChart" role="img" aria-label="Courbe de température à cœur et de croûte">
+            <g id="coreGrid"></g>
+            <line x1="40" x2="550" id="doneLine" class="doneLine"/>
+            <text x="548" id="doneTxt" class="doneTxt" text-anchor="end">96 °C : mie cuite</text>
+            <polyline id="crustLine" class="crustLine" points=""/>
+            <polyline id="coreLine" class="coreLine" points=""/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card lab-res">
+        <div class="score">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="ring-bg"/><circle cx="60" cy="60" r="50" class="ring" id="scoreRing" pathLength="100"/></svg>
+          <div class="score-in"><strong id="scoreNum">0</strong><span>/100</span></div>
+        </div>
+        <p class="verdict" id="verdict" aria-live="polite">—</p>
+        <dl class="facts">
+          <div><dt>Volume</dt><dd id="rVol">—</dd></div>
+          <div><dt>Croûte</dt><dd id="rCrust">—</dd></div>
+          <div><dt>Mie</dt><dd id="rCrumb">—</dd></div>
+          <div><dt>À cœur</dt><dd id="rCore">—</dd></div>
+          <div><dt>Grignes</dt><dd id="rEar">—</dd></div>
+          <div><dt>Poids cuit</dt><dd id="rWeight">—</dd></div>
+        </dl>
+        <div class="bars">
+          <div class="mbar"><span>Pousse</span><b><i id="mProof"></i></b></div>
+          <div class="mbar"><span>Cuisson</span><b><i id="mBake"></i></b></div>
+          <div class="mbar"><span>Hydratation</span><b><i id="mHyd"></i></b></div>
+          <div class="mbar"><span>Buée</span><b><i id="mSteam"></i></b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FOURNÉES ============================ -->
+<section class="section alt" id="fournees">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">02 · Planning des fournées</p>
+      <h2>Glissez chaque fournée <em>dans le bon four.</em></h2>
+      <p class="sub">Les fours à sole cuisent les pains, le four ventilé les viennoiseries et pâtisseries. Un créneau occupé, un mauvais four ou un silo trop bas refusent la fournée. Touchez une fournée placée pour la retirer.</p>
+    </header>
+    <div class="plan">
+      <div class="card tray-card">
+        <h3>À enfourner <span class="count" id="trayCount">0</span></h3>
+        <p class="hint">Glissez une carte sur la grille, ou touchez-la puis touchez un créneau.</p>
+        <div class="tray" id="tray"></div>
+        <p class="empty" id="trayEmpty" hidden>Toutes les fournées sont planifiées.</p>
+      </div>
+      <div class="card grid-card">
+        <div class="ovens" id="ovens" role="grid" aria-label="Planning des fours de 4 h à 11 h"></div>
+      </div>
+      <div class="card silos-card">
+        <h3>Silos et chambre froide</h3>
+        <div class="silos" id="silos"></div>
+        <p class="hint" id="siloHint">Chaque fournée planifiée puise dans les stocks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ VITRINE ============================ -->
+<section class="section" id="vitrine">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">03 · Vitrine &amp; click &amp; collect</p>
+      <h2>Commandez, <em>c'est prêt à l'heure.</em></h2>
+      <p class="sub">Pains, viennoiseries, pâtisseries et douceurs tunisiennes. Les stocks baissent en direct et les créneaux de retrait se ferment quand ils sont complets.</p>
+    </header>
+    <div class="chips" id="chips" role="group" aria-label="Filtrer par catégorie">
+      <button type="button" class="chip on" data-cat="all" aria-pressed="true">Tout</button>
+      <button type="button" class="chip" data-cat="pains" aria-pressed="false">Pains</button>
+      <button type="button" class="chip" data-cat="viennoiseries" aria-pressed="false">Viennoiseries</button>
+      <button type="button" class="chip" data-cat="patisseries" aria-pressed="false">Pâtisseries</button>
+      <button type="button" class="chip" data-cat="tunisiennes" aria-pressed="false">Tunisiennes</button>
+    </div>
+    <div class="shop">
+      <div class="products" id="products"></div>
+      <aside class="card cart" id="cart" aria-label="Panier">
+        <h3>Panier <span class="count" id="cartCount">0</span></h3>
+        <ul class="lines" id="lines"></ul>
+        <p class="empty" id="cartEmpty">Votre panier est vide.</p>
+        <div class="total"><span>Total</span><strong id="cartTotal">0,000 DT</strong></div>
+        <form id="orderForm" novalidate>
+          <div class="field"><label for="slot">Créneau de retrait</label><select id="slot"></select></div>
+          <div class="field"><label for="cName">Nom</label><input id="cName" autocomplete="name" placeholder="Ex. Amira Ben Salah"></div>
+          <div class="field"><label for="cPhone">Téléphone</label><input id="cPhone" inputmode="tel" autocomplete="tel" placeholder="Ex. 22 345 678"></div>
+          <p class="err" id="cErr" role="alert"></p>
+          <button class="btn primary wide" id="cSubmit" type="submit">Commander</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ COMPTOIR ============================ -->
+<section class="section alt" id="comptoir">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">04 · Comptoir</p>
+      <h2>Les commandes du jour, <em>préparées dans l'ordre.</em></h2>
+    </header>
+    <div class="counter-top">
+      <div class="search"><label for="orderSearch" class="sr">Rechercher une commande</label><input id="orderSearch" type="search" placeholder="Code ou nom du client"></div>
+      <div class="legend-st"><span class="st prep">À préparer</span><span class="st ready">Prête</span><span class="st done">Remise</span></div>
+    </div>
+    <div class="orders" id="orders"></div>
+    <p class="empty" id="ordersEmpty" hidden>Aucune commande ne correspond.</p>
+  </div>
+</section>
+
+<!-- ============================ CHIFFRES ============================ -->
+<section class="section" id="chiffres">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">05 · Chiffres</p>
+      <h2>La journée, <em>heure par heure.</em></h2>
+    </header>
+    <div class="stats">
+      <div class="card chart-card">
+        <h3>Ventes par heure <small>(DT)</small></h3>
+        <div class="hbars" id="hourBars"></div>
+      </div>
+      <div class="card donut-card">
+        <h3>Répartition des ventes</h3>
+        <div class="donut-wrap">
+          <svg viewBox="0 0 120 120" id="donut" aria-hidden="true"></svg>
+          <div class="donut-mid"><strong id="donutTotal">0</strong><span>DT</span></div>
+        </div>
+        <ul class="dleg" id="donutLegend"></ul>
+      </div>
+      <div class="card mini-card">
+        <div class="mini"><span>Panier moyen</span><strong id="avgBasket">—</strong></div>
+        <div class="mini"><span>Pièce la plus vendue</span><strong id="topItem">—</strong></div>
+        <div class="mini"><span>Invendus estimés</span><strong id="waste">—</strong></div>
+        <button class="btn ghost wide" id="resetBtn" type="button">Réinitialiser la démo</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="brand small"><svg viewBox="0 0 40 40" aria-hidden="true" class="logo"><path class="crust" d="M4 29C4 15 12 8 20 8s16 7 16 21z"/><path class="cut" d="M13 15l4 8M20 12v10M27 15l-4 8"/><path class="board" d="M2 31h36"/></svg> Levain</span>
+    <p>Projet vitrine — boulangerie, clients et chiffres fictifs. Conçu et développé par <strong>Rayen Ayed</strong> · @rayen_ayed_ranos</p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg></div>
+    <h3 id="mTitle">Commande confirmée</h3>
+    <div id="mBody"></div>
+    <button class="btn primary wide" id="mClose" type="button">Parfait</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
